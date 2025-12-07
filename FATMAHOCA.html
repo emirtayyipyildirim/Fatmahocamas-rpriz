@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatma Hocam ❤️</title>
+
+<style>
+  :root {
+    --bg: #f05ad4; /* tasarımdaki tona yakın ama daha göze rahat */
+    --text-bg: #000;
+    --text-color: #ffeb3b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    height: 100vh;
+    padding-top: 40px;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Kokina animasyonuyla hafif sallanma */
+  .kokina {
+    width: 260px;
+    max-width: 70vw;
+    margin: 0 auto;
+    display: block;
+    animation: sway 4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 16px rgba(0,0,0,0.4));
+  }
+
+  @keyframes sway {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  /* Yazı alanı */
+  .banner {
+    margin: 18px auto 0;
+    background: var(--text-bg);
+    color: var(--text-color);
+    padding: 12px 22px;
+    font-weight: 700;
+    font-size: 20px;
+    border-radius: 6px;
+    animation: fadeIn 2.5s ease forwards;
+    text-transform: uppercase;
+    text-align: center;
+    width: fit-content;
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Kalpler */
+  .heart {
+    position: absolute;
+    font-size: 18px;
+    opacity: 0.8;
+    animation: fly 6s linear infinite;
+    color: #ff003c;
+  }
+
+  @keyframes fly {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    25% { opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Mobil uyumluluk */
+  @media (max-width: 480px) {
+    .banner { font-size: 16px; padding: 10px 14px; }
+    .kokina { width: 220px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Kendi görselini kokina.png olarak ekle -->
+  <img src="kokina.png" class="kokina" alt="Kokina Demeti">
+
+  <div class="banner">
+    Fatma Hocam iyi ki varsınız, sizi çok seviyoruz.
+  </div>
+
+  <!-- Kalpler oluştur -->
+  <script>
+    const count = 18; // daha fazla/az uçsun istersen değiştir
+    for (let i = 0; i < count; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDelay = (Math.random() * 4) + "s";
+      heart.style.fontSize = (18 + Math.random() * 14) + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
